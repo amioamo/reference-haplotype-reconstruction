@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: reference-haplotype-reconstruction
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - family-names: Wang
+    given-names: Xinyue
+    affiliation: Renmin University of China
+repository-code: 'https://github.com/amioamo/reference-haplotype-reconstruction'
+license: MIT
+keywords:
+  - genomic privacy
+  - Beacon
+  - reference haplotype reconstruction
+  - haplotype

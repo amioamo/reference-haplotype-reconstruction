@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+results/experiments/**/*.csv
+results/experiments/**/*.json
+results/experiments/**/*.log
+!results/.gitkeep
