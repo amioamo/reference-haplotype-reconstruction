@@ -11,6 +11,7 @@ from .core import BeaconAttackProblem, ReconstructionResult
 from .count_feasibility import assert_count_feasible
 
 REFERENCE_HAPLOTYPE_RECONSTRUCTION = "reference_haplotype_reconstruction"
+TEMPLATE_SELECTION_RULE = "proportional_greedy_with_replacement"
 
 
 def _ensure_attack_problem(problem: Any, function_name: str) -> BeaconAttackProblem:
@@ -55,24 +56,26 @@ def _select_reference_templates(
     beacon_size: int,
     rng: np.random.Generator,
 ) -> np.ndarray:
+    """Greedily track target frequencies with reusable reference rows."""
+
     if reference.shape[0] == 0:
         raise ValueError("reference_matrix must contain at least one row.")
-    available = list(range(reference.shape[0]))
     selected: list[int] = []
     current = np.zeros(reference.shape[1], dtype=np.int64)
     target = target_counts.astype(np.int64, copy=False)
-    for _ in range(beacon_size):
-        candidate_rows = reference[np.asarray(available, dtype=int)] if available else reference
-        proposed_error = np.abs(target[None, :] - (current[None, :] + candidate_rows.astype(np.int64))).sum(axis=1)
+    candidate_rows = reference.astype(np.int64, copy=False)
+    for selected_count in range(1, beacon_size + 1):
+        # Compare the partial template with the corresponding fraction of the
+        # final target. Every row stays eligible, so row multiplicity acts as
+        # a template weight even when the Beacon and reference sizes coincide.
+        proposed_scaled_counts = beacon_size * (current[None, :] + candidate_rows)
+        target_scaled_counts = selected_count * target[None, :]
+        proposed_error = np.abs(target_scaled_counts - proposed_scaled_counts).sum(axis=1)
         best_error = int(np.min(proposed_error))
         best_positions = np.flatnonzero(proposed_error == best_error)
-        chosen_position = int(rng.choice(best_positions))
-        if available:
-            chosen_index = int(available.pop(chosen_position))
-        else:
-            chosen_index = int(chosen_position)
+        chosen_index = int(rng.choice(best_positions))
         selected.append(chosen_index)
-        current += reference[chosen_index].astype(np.int64)
+        current += candidate_rows[chosen_index]
     return reference[np.asarray(selected, dtype=int), :]
 
 
@@ -147,6 +150,7 @@ def reference_haplotype_reconstruction(
         "seeds": dict(seeds),
         "max_count_error": int(max_count_error),
         "initialization_source": "reference_row_selection_and_count_projection",
+        "template_selection_rule": TEMPLATE_SELECTION_RULE,
         "config": metadata_config,
     }
     if metadata is not None and config is not None:

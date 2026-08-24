@@ -9,7 +9,11 @@ from .core import (
 )
 from .evaluation import evaluate_reconstruction
 from .ld_af_baseline import SALEEM_RECONSTRUCTION_ATTACK, saleem_reconstruction_attack
-from .reconstruction import REFERENCE_HAPLOTYPE_RECONSTRUCTION, reference_haplotype_reconstruction
+from .reconstruction import (
+    REFERENCE_HAPLOTYPE_RECONSTRUCTION,
+    TEMPLATE_SELECTION_RULE,
+    reference_haplotype_reconstruction,
+)
 
 __all__ = [
     "BeaconAttackProblem",
@@ -18,6 +22,7 @@ __all__ = [
     "REFERENCE_HAPLOTYPE_RECONSTRUCTION",
     "ReconstructionResult",
     "SALEEM_RECONSTRUCTION_ATTACK",
+    "TEMPLATE_SELECTION_RULE",
     "evaluate_reconstruction",
     "independent_count",
     "pairwise_moments",

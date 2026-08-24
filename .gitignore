@@ -4,7 +4,6 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .DS_Store
-results/experiments/**/*.csv
-results/experiments/**/*.json
-results/experiments/**/*.log
+*.log
+results/**
 !results/.gitkeep

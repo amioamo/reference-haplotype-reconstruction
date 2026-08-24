@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: reference-haplotype-reconstruction
+title: Structure-Guided Reconstruction Attacks on Genomic Data Sharing Beacons
 message: >-
   If you use this software, please cite it using the metadata from this file.
 type: software
@@ -12,5 +12,5 @@ license: MIT
 keywords:
   - genomic privacy
   - Beacon
-  - reference haplotype reconstruction
+  - structure-guided reconstruction
   - haplotype
